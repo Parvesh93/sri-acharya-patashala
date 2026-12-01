@@ -42,3 +42,22 @@ img{max-width:100%;height:auto}
 /* Refine homepage hero photograph */
 .hero-figure img.hero-photo{height:clamp(340px,39vw,510px);border-radius:36px 36px 4px 4px}
 @media(max-width:780px){.hero-figure img.hero-photo{height:clamp(280px,70vw,440px);border-radius:24px 24px 4px 4px}}
+
+/* Animated sanctuary — local vector illustration, no external image or JS dependency. */
+.hero-sanctuary{position:relative;padding:12px 0 26px;isolation:isolate}
+.sanctuary-art{display:block;width:100%;height:auto;max-height:560px;overflow:hidden}
+.sanctuary-art .tier-fill{fill:url(#sanctuary-fill)}
+.sanctuary-mandala{transform-origin:300px 300px;animation:sanctuary-orbit 90s linear infinite}
+.sanctuary-glow{transform-origin:300px 300px;animation:sanctuary-breathe 7s ease-in-out infinite}
+.sanctuary-temple{animation:sanctuary-rise 1.5s cubic-bezier(.2,.7,.2,1) both}
+.temple-tier{animation:sanctuary-tier .8s ease-out both;animation-delay:calc(var(--tier)*75ms + 200ms)}
+.sanctuary-stars,.sanctuary-flame{animation:sanctuary-twinkle 4s ease-in-out infinite}
+.sanctuary-caption{display:flex;justify-content:center;align-items:center;gap:12px;width:100%;font-size:10px;letter-spacing:.2em;color:#e6bf80;text-align:center}
+.sanctuary-caption span{height:1px;width:clamp(14px,5vw,48px);background:#d7ad6980}
+@keyframes sanctuary-orbit{to{transform:rotate(360deg)}}
+@keyframes sanctuary-breathe{0%,100%{opacity:.65;transform:scale(.94)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes sanctuary-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sanctuary-tier{from{opacity:0}to{opacity:1}}
+@keyframes sanctuary-twinkle{0%,100%{opacity:.48}50%{opacity:1}}
+@media(max-width:780px){.hero-sanctuary{padding:0 0 8px}.sanctuary-art{max-height:430px}.sanctuary-caption{font-size:9px;letter-spacing:.14em}}
+@media(prefers-reduced-motion:reduce){.sanctuary-art *{animation:none!important}}
