@@ -1,0 +1,3 @@
+@extends('layouts.dashboard')
+@section('title',$kind)
+@section('content')<div class="eyebrow">ENQUIRIES</div><h1 class="dash-title">{{ $kind }}</h1><div class="panel">@forelse($items as $item)<div class="enquiry"><div><strong>{{ $item->student_name ?? $item->name }}</strong><small>{{ $item->created_at->format('d M Y, H:i') }}</small></div><p>@if(isset($item->guardian_name))Guardian: {{ $item->guardian_name }} · Age: {{ $item->age }} · Location: {{ $item->location }}<br>@endif {{ $item->email }} · {{ $item->phone }}<br>{{ $item->message }}</p></div>@empty<p>No enquiries received yet.</p>@endforelse{{ $items->links() }}</div>@endsection

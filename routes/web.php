@@ -1,0 +1,35 @@
+<?php
+
+use App\Http\Controllers\SiteController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\StudentController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', [SiteController::class,'home'])->name('home');
+Route::get('/about', [SiteController::class,'about'])->name('about');
+Route::get('/education', [SiteController::class,'education'])->name('education');
+Route::get('/admissions', [SiteController::class,'admissions'])->name('admissions');
+Route::post('/admissions', [SiteController::class,'submitAdmission'])->middleware('throttle:5,1')->name('admissions.submit');
+Route::get('/contact', [SiteController::class,'contact'])->name('contact');
+Route::post('/contact', [SiteController::class,'submitContact'])->middleware('throttle:5,1')->name('contact.submit');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class,'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class,'login'])->middleware('throttle:5,1')->name('login.submit');
+});
+Route::post('/logout', [AuthController::class,'logout'])->middleware('auth')->name('logout');
+Route::middleware(['auth','role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminController::class,'index'])->name('index');
+    Route::get('/courses', [AdminController::class,'courses'])->name('courses');
+    Route::post('/courses', [AdminController::class,'storeCourse'])->name('courses.store');
+    Route::delete('/courses/{course}', [AdminController::class,'deleteCourse'])->name('courses.delete');
+    Route::get('/materials', [AdminController::class,'materials'])->name('materials');
+    Route::post('/materials', [AdminController::class,'storeMaterial'])->name('materials.store');
+    Route::delete('/materials/{material}', [AdminController::class,'deleteMaterial'])->name('materials.delete');
+    Route::get('/enquiries', [AdminController::class,'enquiries'])->name('enquiries');
+    Route::get('/admission-enquiries', [AdminController::class,'admissionEnquiries'])->name('admission-enquiries');
+});
+Route::middleware(['auth','role:student'])->prefix('student')->name('student.')->group(function () {
+    Route::get('/', [StudentController::class,'index'])->name('index');
+    Route::get('/materials/{material}/download', [StudentController::class,'download'])->name('download');
+});
