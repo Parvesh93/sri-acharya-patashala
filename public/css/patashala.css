@@ -84,3 +84,6 @@ img{max-width:100%;height:auto}
 
 /* Public locale selector */
 .locale-switch{display:flex;align-items:center;gap:5px;flex-shrink:0;margin:0}.locale-switch select{padding:7px 8px;border:1px solid #c9b9a6;background:#fffdf8;color:#651e25;border-radius:4px;font-size:13px;max-width:112px}.locale-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}html[lang=kn] body,html[lang=hi] body{font-family:"Noto Sans Kannada","Noto Sans Devanagari",Arial,sans-serif}html[lang=kn] h1,html[lang=kn] h2,html[lang=hi] h1,html[lang=hi] h2{line-height:1.35;overflow-wrap:anywhere}@media(max-width:1250px){.menu-toggle{display:block}.nav-links{display:none;position:absolute;left:0;right:0;top:100%;background:#fffdf8;padding:20px 24px;flex-direction:column;align-items:stretch}.nav-links.expanded{display:flex}}@media(max-width:480px){.locale-switch select{max-width:88px;font-size:12px}.nav{gap:8px}.nav .brand{min-width:0}}
+
+/* Institution-provided photos */
+.institution-photo{margin-bottom:20px}.institution-photo .section-photo{object-fit:cover}.course-media .course-photo{object-fit:cover}
