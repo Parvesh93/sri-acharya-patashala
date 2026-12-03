@@ -8,13 +8,14 @@ use Illuminate\Support\Facades\Storage;
 class AdminController extends Controller
 {
     public function index() { return view('admin.index', ['stats'=>[
-        'courses'=>Course::count(),'materials'=>CourseMaterial::count(),
+        'students'=>\App\Models\User::where('role','student')->count(),'active students'=>\App\Models\User::where('role','student')->where('is_active',true)->count(),'courses'=>Course::count(),'materials'=>CourseMaterial::count(),
         'messages'=>ContactEnquiry::count(),'admissions'=>AdmissionEnquiry::count()]]); }
     public function courses() { return view('admin.courses', ['courses'=>Course::orderBy('sort_order')->get()]); }
     public function storeCourse(Request $request) {
         $data=$request->validate(['title'=>'required|string|max:150','summary'=>'nullable|string|max:1000','sort_order'=>'nullable|integer|min:0|max:9999']);
         $data['slug']=\Illuminate\Support\Str::slug($data['title']).'-'.\Illuminate\Support\Str::lower(\Illuminate\Support\Str::random(5));
         $data['is_active']=true;
+        $data['sort_order']=$data['sort_order']??0;
         Course::create($data);
         return back()->with('success','Course added.');
     }

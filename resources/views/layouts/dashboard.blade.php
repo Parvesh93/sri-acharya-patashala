@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>@yield('title') | Sri Acharya Patashala</title>
-    <link rel="stylesheet" href="{{ asset('css/patashala.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/patashala.css').'?v=student-management1' }}">
 </head>
 <body class="dashboard-body">
     <div class="dashboard-shell">
@@ -16,7 +16,9 @@
             <p class="sidebar-label">PORTAL</p>
             @if(auth()->user()->role === 'admin')
                 <a href="{{ route('admin.index') }}">Overview</a>
-                <a href="{{ route('admin.courses') }}">Courses</a>
+                <a href="{{ route('admin.students') }}">Students</a>
+                <a href="{{ route('admin.programmes') }}">Programmes</a>
+                <a href="{{ route('admin.courses') }}">Subjects</a>
                 <a href="{{ route('admin.materials') }}">Materials</a>
                 <a href="{{ route('admin.enquiries') }}">Messages</a>
                 <a href="{{ route('admin.admission-enquiries') }}">Admissions</a>

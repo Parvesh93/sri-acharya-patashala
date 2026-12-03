@@ -5,7 +5,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 class EnsureRole {
     public function handle(Request $request, Closure $next, string $role): Response {
-        abort_unless($request->user() && $request->user()->role === $role,403);
+        abort_unless($request->user() && $request->user()->role === $role && $request->user()->is_active,403);
         return $next($request);
     }
 }

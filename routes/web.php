@@ -4,6 +4,8 @@ use App\Http\Controllers\SiteController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\StudentManagementController;
+use App\Http\Controllers\ProgrammeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SiteController::class,'home'])->name('home');
@@ -20,6 +22,12 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class,'logout'])->middleware('auth')->name('logout');
 Route::middleware(['auth','role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class,'index'])->name('index');
+    Route::get('/students', [StudentManagementController::class,'index'])->name('students');
+    Route::post('/students', [StudentManagementController::class,'store'])->name('students.store');
+    Route::get('/students/{student}/edit', [StudentManagementController::class,'edit'])->name('students.edit');
+    Route::put('/students/{student}', [StudentManagementController::class,'update'])->name('students.update');
+    Route::get('/programmes', [ProgrammeController::class,'index'])->name('programmes');
+    Route::put('/programmes/{programme}', [ProgrammeController::class,'update'])->name('programmes.update');
     Route::get('/courses', [AdminController::class,'courses'])->name('courses');
     Route::post('/courses', [AdminController::class,'storeCourse'])->name('courses.store');
     Route::delete('/courses/{course}', [AdminController::class,'deleteCourse'])->name('courses.delete');
