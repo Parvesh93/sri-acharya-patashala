@@ -135,3 +135,10 @@ img{max-width:100%;height:auto}
 @media(max-width:780px){.editorial-curriculum .course-grid{gap:15px}.curriculum-body.course-body{padding:18px}.gurukula-editorial .values-grid{gap:30px}.gurukula-collage{padding-right:12%;margin-top:24px}.mission-photo-card,.vision-photo-card{min-height:300px}}
 @media(max-width:520px){.curriculum-visual{aspect-ratio:16/9}.collage-inset{border-width:4px}.editorial-values{padding:8px 18px}}
 @media(prefers-reduced-motion:reduce){.editorial-pending,.editorial-pending.editorial-visible{opacity:1;translate:none;animation:none!important}.curriculum-card,.curriculum-card *,.gurukula-collage img,.mission-photo-card:before,.vision-photo-card:before{transition:none!important}}
+
+/* Soft institutional photograph behind the homepage introduction. */
+.intro-overlay-section{position:relative;isolation:isolate;overflow:hidden;background:#faf7f0}
+.intro-overlay-section::before{content:"";position:absolute;inset:0;z-index:-2;background:url('../images/Home/b-1.webp') center 42%/cover no-repeat;filter:grayscale(1);pointer-events:none}
+.intro-overlay-section::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(250,247,240,.94) 0%,rgba(250,247,240,.91) 42%,rgba(250,247,240,.86) 100%);pointer-events:none}
+.intro-overlay-section .intro-grid{position:relative;z-index:1}
+@media(max-width:780px){.intro-overlay-section::before{background-position:65% center}.intro-overlay-section::after{background:rgba(250,247,240,.91)}}
