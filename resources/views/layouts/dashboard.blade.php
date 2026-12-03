@@ -19,6 +19,7 @@
                 <a href="{{ route('admin.students') }}">Students</a>
                 <a href="{{ route('admin.programmes') }}">Programmes</a>
                 <a href="{{ route('admin.fees') }}">Fee Management</a>
+                <a href="{{ route('admin.settings.payments') }}">Payment Settings</a>
                 <a href="{{ route('admin.courses') }}">Subjects</a>
                 <a href="{{ route('admin.materials') }}">Materials</a>
                 <a href="{{ route('admin.enquiries') }}">Messages</a>

@@ -2,16 +2,22 @@
 namespace App\Http\Controllers;
 use App\Models\{Programme,User,StudentFee};
 use Illuminate\Http\Request;
+use App\Models\GatewaySetting;
 use Illuminate\Support\Facades\{DB,Http};
 use Illuminate\Validation\ValidationException;
 class FeeController extends Controller {
+ private ?array $gateway = null;
+ private function gateway():array { return $this->gateway ??= GatewaySetting::credentials(); }
  private function enabled():bool {
-    return (bool)config('fees.enabled') && str_starts_with((string)config('fees.key'),'rzp_test_') && filled(config('fees.secret'));
+    $g=$this->gateway(); return $g['enabled'] && $this->configured();
+ }
+ private function configured():bool {
+    $g=$this->gateway(); return str_starts_with((string)$g['key'],'rzp_test_') && filled($g['secret']);
  }
  private function api(string $method,string $path,array $data=[]):array {
-    if (!$this->enabled()) throw ValidationException::withMessages(['payment'=>'Test payment gateway is not configured.']);
+    if (!$this->configured()) throw ValidationException::withMessages(['payment'=>'Test payment gateway is not configured.']);
     try {
-        $client=Http::withBasicAuth(config('fees.key'),config('fees.secret'))->acceptJson()->timeout(12);
+        $client=Http::withBasicAuth($this->gateway()['key'],$this->gateway()['secret'])->acceptJson()->timeout(12);
         $response=$method==='post'?$client->post('https://api.razorpay.com/v1/'.$path,$data):$client->get('https://api.razorpay.com/v1/'.$path,$data);
         if (!$response->successful() || !is_array($response->json())) throw new \RuntimeException('Gateway response invalid');
         return $response->json();
@@ -52,7 +58,7 @@ class FeeController extends Controller {
     return back()->with('success','Fee demand issued.');
  }
  public function student(Request $request) {
-    return view('student.fees',['fees'=>StudentFee::where('student_id',$request->user()->id)->latest()->paginate(20),'gatewayEnabled'=>$this->enabled(),'gatewayKey'=>$this->enabled()?config('fees.key'):null]);
+    return view('student.fees',['fees'=>StudentFee::where('student_id',$request->user()->id)->latest()->paginate(20),'gatewayEnabled'=>$this->enabled(),'gatewayKey'=>$this->enabled()?$this->gateway()['key']:null]);
  }
  public function offline(Request $request,StudentFee $fee) {
     $data=$request->validate(['method'=>'required|in:cash,bank_transfer,upi,cheque','reference'=>'required|string|max:150']);
@@ -69,6 +75,9 @@ class FeeController extends Controller {
     $row=DB::transaction(function()use($fee){
         $row=StudentFee::lockForUpdate()->findOrFail($fee->id);
         if ($row->status!=='due') throw ValidationException::withMessages(['payment'=>'This fee is already paid.']);
+        $settings=GatewaySetting::query()->lockForUpdate()->findOrFail(1);
+        $this->gateway=GatewaySetting::fromRow($settings);
+        if (!$this->enabled()) throw ValidationException::withMessages(['payment'=>'Online payments are disabled.']);
         if (!$row->gateway_order_id) {
             $order=$this->api('post','orders',['amount'=>$row->amount_paise,'currency'=>'INR','receipt'=>$row->number(),'partial_payment'=>false]);
             if (!preg_match('/^order_[A-Za-z0-9]+$/',(string)($order['id']??'')) || (int)($order['amount']??0)!==$row->amount_paise || ($order['currency']??'')!=='INR') throw ValidationException::withMessages(['payment'=>'Unexpected order response.']);
@@ -76,7 +85,7 @@ class FeeController extends Controller {
         }
         return $row;
     });
-    return response()->json(['order_id'=>$row->gateway_order_id,'amount'=>$row->amount_paise,'key'=>config('fees.key')]);
+    return response()->json(['order_id'=>$row->gateway_order_id,'amount'=>$row->amount_paise,'key'=>$this->gateway()['key']]);
  }
  private function settle(StudentFee $fee,array $payment):void {
     DB::transaction(function()use($fee,$payment){
@@ -92,7 +101,7 @@ class FeeController extends Controller {
  public function verify(Request $request,StudentFee $fee) {
     $this->authorizeFee($request,$fee);
     $data=$request->validate(['razorpay_order_id'=>'required|string|max:100','razorpay_payment_id'=>'required|regex:/^pay_[A-Za-z0-9]+$/','razorpay_signature'=>'required|regex:/^[a-f0-9]{64}$/']);
-    if (!$this->enabled() || !$fee->gateway_order_id || $data['razorpay_order_id']!==$fee->gateway_order_id || !hash_equals(hash_hmac('sha256',$fee->gateway_order_id.'|'.$data['razorpay_payment_id'],config('fees.secret')),$data['razorpay_signature'])) throw ValidationException::withMessages(['payment'=>'Payment signature could not be verified.']);
+    if (!$this->configured() || !$fee->gateway_order_id || $data['razorpay_order_id']!==$fee->gateway_order_id || !hash_equals(hash_hmac('sha256',$fee->gateway_order_id.'|'.$data['razorpay_payment_id'],$this->gateway()['secret']),$data['razorpay_signature'])) throw ValidationException::withMessages(['payment'=>'Payment signature could not be verified.']);
     $payment=$this->api('get','payments/'.$data['razorpay_payment_id']);
     $this->settle($fee,$payment);
     return response()->json(['message'=>'Test payment verified.']);

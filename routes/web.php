@@ -8,6 +8,7 @@ use App\Http\Controllers\StudentManagementController;
 use App\Http\Controllers\ProgrammeController;
 use App\Http\Controllers\AdmissionController;
 use App\Http\Controllers\FeeController;
+use App\Http\Controllers\GatewaySettingsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SiteController::class,'home'])->name('home');
@@ -24,6 +25,8 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class,'logout'])->middleware('auth')->name('logout');
 Route::middleware(['auth','role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class,'index'])->name('index');
+    Route::get('/settings/payments', [GatewaySettingsController::class,'index'])->name('settings.payments');
+    Route::put('/settings/payments', [GatewaySettingsController::class,'update'])->middleware('throttle:5,1')->name('settings.payments.update');
     Route::get('/fees', [FeeController::class,'admin'])->name('fees');
     Route::put('/fees/programmes/{programme}', [FeeController::class,'configure'])->name('fees.configure');
     Route::post('/fees', [FeeController::class,'issue'])->name('fees.issue');
