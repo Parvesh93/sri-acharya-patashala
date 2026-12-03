@@ -67,3 +67,6 @@ img{max-width:100%;height:auto}
 
 /* Admission workflow */
 .admission-status{display:inline-block;border-radius:4px;padding:4px 9px;font-size:11px;font-weight:700;background:#f5ead8;color:#735222}.admission-status.approved{background:#e5f0e4;color:#315b37}.admission-status.rejected{background:#f6e7e6;color:#8c3939}.admission-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.admission-details dl{display:grid;grid-template-columns:minmax(100px,180px) minmax(0,1fr);gap:12px;margin:0;font-size:13px}.admission-details dt{font-weight:700;color:var(--maroon)}.admission-details dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}.programme-grid{align-items:start;margin-top:20px}
+
+/* Fee management */
+.fee-entry{padding:18px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.fee-entry p{font-size:13px;margin:6px 0 12px}.fee-entry summary{cursor:pointer;color:var(--maroon);font-weight:700;font-size:12px}.fee-entry details .form-card{margin-top:12px;padding:16px}.fee-entry .btn{white-space:normal}.stat-card strong{font-size:clamp(20px,2.5vw,36px)}

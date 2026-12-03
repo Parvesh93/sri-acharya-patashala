@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>@yield('title') | Sri Acharya Patashala</title>
-    <link rel="stylesheet" href="{{ asset('css/patashala.css').'?v=admissions1' }}">
+    <link rel="stylesheet" href="{{ asset('css/patashala.css').'?v=fees1' }}">
 </head>
 <body class="dashboard-body">
     <div class="dashboard-shell">
@@ -18,12 +18,14 @@
                 <a href="{{ route('admin.index') }}">Overview</a>
                 <a href="{{ route('admin.students') }}">Students</a>
                 <a href="{{ route('admin.programmes') }}">Programmes</a>
+                <a href="{{ route('admin.fees') }}">Fee Management</a>
                 <a href="{{ route('admin.courses') }}">Subjects</a>
                 <a href="{{ route('admin.materials') }}">Materials</a>
                 <a href="{{ route('admin.enquiries') }}">Messages</a>
                 <a href="{{ route('admin.admission-enquiries') }}">Admissions</a>
             @else
                 <a href="{{ route('student.index') }}">My Materials</a>
+                <a href="{{ route('student.fees') }}">My Fees</a>
             @endif
             <a href="{{ route('home') }}">View Website ↗</a>
             <form method="post" action="{{ route('logout') }}">

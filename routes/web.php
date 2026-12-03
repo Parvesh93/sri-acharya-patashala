@@ -7,6 +7,7 @@ use App\Http\Controllers\StudentController;
 use App\Http\Controllers\StudentManagementController;
 use App\Http\Controllers\ProgrammeController;
 use App\Http\Controllers\AdmissionController;
+use App\Http\Controllers\FeeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SiteController::class,'home'])->name('home');
@@ -23,6 +24,12 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class,'logout'])->middleware('auth')->name('logout');
 Route::middleware(['auth','role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class,'index'])->name('index');
+    Route::get('/fees', [FeeController::class,'admin'])->name('fees');
+    Route::put('/fees/programmes/{programme}', [FeeController::class,'configure'])->name('fees.configure');
+    Route::post('/fees', [FeeController::class,'issue'])->name('fees.issue');
+    Route::post('/fees/{fee}/offline', [FeeController::class,'offline'])->name('fees.offline');
+    Route::post('/fees/{fee}/reconcile', [FeeController::class,'reconcile'])->name('fees.reconcile');
+    Route::get('/fees/{fee}/receipt', [FeeController::class,'receipt'])->name('fees.receipt');
     Route::get('/students', [StudentManagementController::class,'index'])->name('students');
     Route::post('/students', [StudentManagementController::class,'store'])->name('students.store');
     Route::get('/students/{student}/edit', [StudentManagementController::class,'edit'])->name('students.edit');
@@ -43,5 +50,10 @@ Route::middleware(['auth','role:admin'])->prefix('admin')->name('admin.')->group
 });
 Route::middleware(['auth','role:student'])->prefix('student')->name('student.')->group(function () {
     Route::get('/', [StudentController::class,'index'])->name('index');
+    Route::get('/fees', [FeeController::class,'student'])->name('fees');
+    Route::post('/fees/{fee}/order', [FeeController::class,'order'])->middleware('throttle:10,1')->name('fees.order');
+    Route::post('/fees/{fee}/verify', [FeeController::class,'verify'])->middleware('throttle:10,1')->name('fees.verify');
+    Route::post('/fees/{fee}/reconcile', [FeeController::class,'reconcile'])->middleware('throttle:10,1')->name('fees.reconcile');
+    Route::get('/fees/{fee}/receipt', [FeeController::class,'receipt'])->name('fees.receipt');
     Route::get('/materials/{material}/download', [StudentController::class,'download'])->name('download');
 });
