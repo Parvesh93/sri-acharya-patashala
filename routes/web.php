@@ -9,6 +9,7 @@ use App\Http\Controllers\ProgrammeController;
 use App\Http\Controllers\AdmissionController;
 use App\Http\Controllers\FeeController;
 use App\Http\Controllers\GatewaySettingsController;
+use App\Http\Controllers\DonationController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SiteController::class,'home'])->name('home');
@@ -16,6 +17,11 @@ Route::get('/about', [SiteController::class,'about'])->name('about');
 Route::get('/education', [SiteController::class,'education'])->name('education');
 Route::get('/admissions', [SiteController::class,'admissions'])->name('admissions');
 Route::post('/admissions', [SiteController::class,'submitAdmission'])->middleware('throttle:5,1')->name('admissions.submit');
+Route::get('/donate', [DonationController::class,'show'])->name('donate');
+Route::post('/donate/order', [DonationController::class,'order'])->middleware('throttle:5,1')->name('donate.order');
+Route::post('/donate/{donation}/verify', [DonationController::class,'verify'])->middleware('throttle:10,1')->name('donate.verify');
+Route::post('/donate/{donation}/reconcile', [DonationController::class,'reconcile'])->middleware('throttle:10,1')->name('donate.reconcile');
+Route::get('/donate/{donation}/receipt', [DonationController::class,'receipt'])->name('donate.receipt');
 Route::get('/contact', [SiteController::class,'contact'])->name('contact');
 Route::post('/contact', [SiteController::class,'submitContact'])->middleware('throttle:5,1')->name('contact.submit');
 Route::middleware('guest')->group(function () {
@@ -27,6 +33,12 @@ Route::middleware(['auth','role:admin'])->prefix('admin')->name('admin.')->group
     Route::get('/', [AdminController::class,'index'])->name('index');
     Route::get('/settings/payments', [GatewaySettingsController::class,'index'])->name('settings.payments');
     Route::put('/settings/payments', [GatewaySettingsController::class,'update'])->middleware('throttle:5,1')->name('settings.payments.update');
+    Route::get('/donations', [DonationController::class,'admin'])->name('donations');
+    Route::post('/donations/purposes', [DonationController::class,'purpose'])->name('donations.purposes');
+    Route::put('/donations/purposes/{purpose}', [DonationController::class,'updatePurpose'])->name('donations.purposes.update');
+    Route::post('/donations/offline', [DonationController::class,'offline'])->name('donations.offline');
+    Route::post('/donations/{donation}/reconcile', [DonationController::class,'reconcile'])->name('donations.reconcile');
+    Route::get('/donations/{donation}/receipt', [DonationController::class,'receipt'])->name('donations.receipt');
     Route::get('/fees', [FeeController::class,'admin'])->name('fees');
     Route::put('/fees/programmes/{programme}', [FeeController::class,'configure'])->name('fees.configure');
     Route::post('/fees', [FeeController::class,'issue'])->name('fees.issue');
