@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Route;
 Route::post('/language', [\App\Http\Controllers\LocaleController::class,'update'])->name('locale.update');
 Route::get('/', [SiteController::class,'home'])->name('home');
 Route::get('/about', [SiteController::class,'about'])->name('about');
+Route::view('/management','site.management')->name('management');
 Route::get('/education', [SiteController::class,'education'])->name('education');
 Route::get('/admissions', [SiteController::class,'admissions'])->name('admissions');
 Route::post('/admissions', [SiteController::class,'submitAdmission'])->middleware('throttle:5,1')->name('admissions.submit');
