@@ -87,3 +87,51 @@ img{max-width:100%;height:auto}
 
 /* Institution-provided photos */
 .institution-photo{margin-bottom:20px}.institution-photo .section-photo{object-fit:cover}.course-media .course-photo{object-fit:cover}
+
+/* Editorial photography — intentionally mapped, not index-based. */
+.editorial-curriculum .course-grid{gap:24px}
+.course-card.curriculum-card{border-radius:8px;border:1px solid #e4d9c9;background:#fffdf8;box-shadow:0 5px 20px #4e302507;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s;min-height:0}
+.curriculum-visual{aspect-ratio:16/9;isolation:isolate;background:#4d2530;overflow:hidden}
+.curriculum-visual.has-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#35182255,transparent 44%),linear-gradient(0deg,#28171960,transparent 45%);pointer-events:none}
+.curriculum-visual .course-photo{transition:transform .85s cubic-bezier(.2,.7,.2,1);filter:saturate(.92)}
+.curriculum-index{position:absolute;z-index:2;left:15px;top:15px;background:#fff9eb;color:#651e25;border:1px solid #e3cba2;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;font-size:12px;letter-spacing:.08em}
+.curriculum-body.course-body{padding:25px 25px 27px;display:flex;flex-direction:column;gap:9px;border-top:2px solid #d0ad78}
+.curriculum-body h3{margin:0;font-size:clamp(22px,2vw,29px);line-height:1.22}
+.curriculum-body p{margin:0;line-height:1.65}
+.curriculum-visual.has-symbol{background:radial-gradient(ellipse at 50% 55%,#855442 0%,#542a33 55%,#3b2028 100%);display:grid;place-items:center;color:#e7c38c}
+.visual-general.has-symbol{background:radial-gradient(ellipse at center,#867153,#524332 72%)}
+.visual-computer.has-symbol{background:radial-gradient(ellipse at center,#59665d,#283c3c 72%)}
+.curriculum-orbit{position:absolute;width:46%;aspect-ratio:1;border:1px solid #e7c38c44;border-radius:50%;box-shadow:0 0 0 14px #e7c38c0a,0 0 0 28px #e7c38c12,0 0 0 43px #e7c38c08;pointer-events:none}
+.curriculum-emblem{z-index:1;display:grid;place-items:center;width:32%;aspect-ratio:1;transition:transform .6s;position:relative}
+.curriculum-emblem svg{width:78%;height:78%}.script-emblem{font-size:clamp(56px,6vw,88px);line-height:1}
+@media(hover:hover){.course-card.curriculum-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px #4e302519;border-color:#c8a46e}.curriculum-card:hover .course-photo{transform:scale(1.06)}.curriculum-card:hover .curriculum-emblem{transform:scale(1.08)}}
+.gurukula-editorial{position:relative;isolation:isolate;background:linear-gradient(110deg,#faf6ee,#fffdf8);overflow:hidden}
+.gurukula-editorial:before{content:"";position:absolute;z-index:-1;inset:0;background-image:url('../images/temple-art.svg');background-repeat:no-repeat;background-position:right -140px bottom -110px;background-size:560px;opacity:.045;pointer-events:none}
+.gurukula-editorial .values-grid{align-items:center;gap:clamp(40px,6vw,90px)}
+.gurukula-collage{position:relative;margin-top:35px;max-width:100%;padding:0 13% 12% 0}
+.gurukula-collage figure{margin:0;overflow:hidden;background:#e8dfd1}
+.collage-main{aspect-ratio:4/3;border-radius:10px;box-shadow:0 15px 40px #38221b18}
+.collage-main img,.collage-inset img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.collage-inset{position:absolute;right:0;bottom:0;width:47%;aspect-ratio:4/3;border:6px solid #fffaf1;border-radius:8px;box-shadow:0 14px 32px #38221b35}
+.collage-seal{position:absolute;bottom:5%;left:7%;display:grid;place-items:center;align-content:center;width:clamp(68px,8vw,106px);aspect-ratio:1;border-radius:50%;background:#651e25;color:#f2d8a4;border:3px double #c9a66e;box-shadow:0 6px 15px #38221b25;transform:rotate(-7deg)}
+.collage-seal span{font-size:clamp(25px,3vw,40px);line-height:1.1}.collage-seal small{font-size:8px;letter-spacing:.12em}
+.editorial-values{background:#fffdf8d9;border:1px solid #e5d9c7;border-radius:10px;padding:8px clamp(18px,3vw,36px);box-shadow:0 16px 40px #4e302509}
+.editorial-values>div:last-child{border-bottom:0}
+.editorial-frame{position:relative;border-radius:8px;padding:6px;background:#fffdf8;border:1px solid #d4bd99;box-shadow:0 12px 26px #4e302512}
+.mission-photo-card,.vision-photo-card{position:relative;isolation:isolate;overflow:hidden;background:#512630!important;color:#fff9eb;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:9px}
+.mission-photo-card:before,.vision-photo-card:before{content:"";position:absolute;inset:0;z-index:-2;background-position:center;background-size:cover;transition:transform .9s}
+.mission-photo-card:before{background-image:url('../images/Mission%20%26%20Vision/mission.jpg')}
+.vision-photo-card:before{background-image:url('../images/Mission%20%26%20Vision/vision.jpg')}
+.mission-photo-card:after,.vision-photo-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#301720f5 0%,#41232add 55%,#39202c66 100%)}
+.mission-photo-card h2,.vision-photo-card h2{color:#fff9eb}.mission-photo-card h2 em,.vision-photo-card h2 em,.mission-photo-card .eyebrow,.vision-photo-card .eyebrow{color:#efd09a}.mission-photo-card p,.vision-photo-card p{color:#f4e7d9}
+.photo-cta{position:relative;isolation:isolate;overflow:hidden;background:#4b2029!important}
+.photo-cta:before{content:"";position:absolute;inset:0;z-index:-2;background:url('../images/Home/b-1.webp') center 45%/cover no-repeat}
+.photo-cta:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#391822f5,#4a202bd9 60%,#391822b5)}
+.photo-cta .cta-content{position:relative;z-index:1}
+@media(hover:hover){.mission-photo-card:hover:before,.vision-photo-card:hover:before{transform:scale(1.05)}.gurukula-collage:hover .collage-main img{transform:scale(1.035)}}
+.editorial-pending:not(.editorial-visible){opacity:0;translate:0 20px}
+.editorial-pending.editorial-visible{opacity:1;translate:0 0;animation:editorial-enter .72s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--reveal-delay,0ms)}
+@keyframes editorial-enter{from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+@media(max-width:780px){.editorial-curriculum .course-grid{gap:15px}.curriculum-body.course-body{padding:18px}.gurukula-editorial .values-grid{gap:30px}.gurukula-collage{padding-right:12%;margin-top:24px}.mission-photo-card,.vision-photo-card{min-height:300px}}
+@media(max-width:520px){.curriculum-visual{aspect-ratio:16/9}.collage-inset{border-width:4px}.editorial-values{padding:8px 18px}}
+@media(prefers-reduced-motion:reduce){.editorial-pending,.editorial-pending.editorial-visible{opacity:1;translate:none;animation:none!important}.curriculum-card,.curriculum-card *,.gurukula-collage img,.mission-photo-card:before,.vision-photo-card:before{transition:none!important}}
