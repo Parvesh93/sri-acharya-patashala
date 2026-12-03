@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class SiteController extends Controller
 {
-    public function home() { return view('site.home', ['courses' => Course::where('is_active',true)->orderBy('sort_order')->take(6)->get()]); }
+    public function home() { return view('site.home', ['courses' => Course::where('is_active',true)->orderBy('sort_order')->take(6)->get(), 'projects' => \App\Models\Project::published()->where('featured',true)->with('cover')->orderByDesc('published_at')->take(3)->get()]); }
     public function about() { return view('site.about'); }
     public function education() { return view('site.education', ['courses' => Course::where('is_active',true)->orderBy('sort_order')->get()]); }
     public function admissions() { return view('site.admissions',['programmes'=>\App\Models\Programme::orderBy('duration_years')->get()]); }

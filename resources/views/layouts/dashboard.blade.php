@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>@yield('title') | Sri Acharya Patashala</title>
-    <link rel="stylesheet" href="{{ asset('css/patashala.css').'?v=certificates1' }}">
+    <link rel="stylesheet" href="{{ asset('css/patashala.css').'?v=projects1' }}">
 </head>
 <body class="dashboard-body">
     <div class="dashboard-shell">
@@ -21,6 +21,7 @@
                 <a href="{{ route('admin.certificates') }}">Certificates</a>
                 <a href="{{ route('admin.fees') }}">Fee Management</a>
                 <a href="{{ route('admin.donations') }}">Donations</a>
+                <a href="{{ route('admin.projects') }}" class="{{ request()->routeIs('admin.projects*') ? 'portal-active' : '' }}">Projects &amp; Activities</a>
                 <a href="{{ route('admin.settings.payments') }}">Payment Settings</a>
                 <a href="{{ route('admin.courses') }}">Subjects</a>
                 <a href="{{ route('admin.materials') }}">Materials</a>

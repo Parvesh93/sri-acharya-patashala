@@ -11,6 +11,7 @@ use App\Http\Controllers\FeeController;
 use App\Http\Controllers\GatewaySettingsController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\CertificateController;
+use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SiteController::class,'home'])->name('home');
@@ -24,6 +25,9 @@ Route::post('/donate/{donation}/verify', [DonationController::class,'verify'])->
 Route::post('/donate/{donation}/reconcile', [DonationController::class,'reconcile'])->middleware('throttle:10,1')->name('donate.reconcile');
 Route::get('/donate/{donation}/receipt', [DonationController::class,'receipt'])->name('donate.receipt');
 Route::get('/verify-certificate', [CertificateController::class,'verify'])->middleware('throttle:20,1')->name('certificates.verify');
+Route::get('/projects', [ProjectController::class,'publicIndex'])->name('projects');
+Route::get('/projects/{project:slug}', [ProjectController::class,'show'])->name('projects.show');
+Route::get('/projects/{project:slug}/images/{image}', [ProjectController::class,'image'])->name('projects.image');
 Route::get('/contact', [SiteController::class,'contact'])->name('contact');
 Route::post('/contact', [SiteController::class,'submitContact'])->middleware('throttle:5,1')->name('contact.submit');
 Route::middleware('guest')->group(function () {
@@ -51,6 +55,15 @@ Route::middleware(['auth','role:admin'])->prefix('admin')->name('admin.')->group
     Route::post('/certificates', [CertificateController::class,'issue'])->name('certificates.issue');
     Route::post('/certificates/{certificate}/revoke', [CertificateController::class,'revoke'])->name('certificates.revoke');
     Route::get('/certificates/{certificate}/print', [CertificateController::class,'print'])->name('certificates.print');
+    Route::get('/projects', [ProjectController::class,'index'])->name('projects');
+    Route::get('/projects/create', [ProjectController::class,'create'])->name('projects.create');
+    Route::post('/projects', [ProjectController::class,'store'])->name('projects.store');
+    Route::get('/projects/{project}/edit', [ProjectController::class,'edit'])->name('projects.edit');
+    Route::put('/projects/{project}', [ProjectController::class,'update'])->name('projects.update');
+    Route::post('/projects/{project}/images', [ProjectController::class,'upload'])->name('projects.images.store');
+    Route::put('/projects/{project}/images/{image}', [ProjectController::class,'updateImage'])->name('projects.images.update');
+    Route::delete('/projects/{project}/images/{image}', [ProjectController::class,'deleteImage'])->name('projects.images.delete');
+    Route::get('/projects/{project}/images/{image}', [ProjectController::class,'adminImage'])->name('projects.images.show');
     Route::get('/students', [StudentManagementController::class,'index'])->name('students');
     Route::post('/students', [StudentManagementController::class,'store'])->name('students.store');
     Route::get('/students/{student}/edit', [StudentManagementController::class,'edit'])->name('students.edit');
