@@ -36,6 +36,7 @@
  </section>
 </div>
 <div class="student-quick-grid">
+ <a class="panel" href="{{ route('student.certificates') }}"><h3>My certificates ↗</h3><p>View issued completion certificates.</p></a>
  <a class="panel" href="{{ route('student.library') }}"><h3>Study library ↗</h3><p>Browse your programme resources.</p></a>
  <a class="panel" href="{{ route('student.fees') }}"><h3>My fees ↗</h3><p>View dues and payment receipts.</p></a>
  <a class="panel" href="{{ route('student.profile') }}"><h3>My profile ↗</h3><p>View your details and change password.</p></a>

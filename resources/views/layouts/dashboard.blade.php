@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>@yield('title') | Sri Acharya Patashala</title>
-    <link rel="stylesheet" href="{{ asset('css/patashala.css').'?v=donations1' }}">
+    <link rel="stylesheet" href="{{ asset('css/patashala.css').'?v=certificates1' }}">
 </head>
 <body class="dashboard-body">
     <div class="dashboard-shell">
@@ -18,6 +18,7 @@
                 <a href="{{ route('admin.index') }}">Overview</a>
                 <a href="{{ route('admin.students') }}">Students</a>
                 <a href="{{ route('admin.programmes') }}">Programmes</a>
+                <a href="{{ route('admin.certificates') }}">Certificates</a>
                 <a href="{{ route('admin.fees') }}">Fee Management</a>
                 <a href="{{ route('admin.donations') }}">Donations</a>
                 <a href="{{ route('admin.settings.payments') }}">Payment Settings</a>
@@ -28,6 +29,7 @@
             @else
                 <a href="{{ route('student.index') }}" class="{{ request()->routeIs('student.index') ? 'portal-active' : '' }}">Overview</a>
                 <a href="{{ route('student.library') }}" class="{{ request()->routeIs('student.library','student.download') ? 'portal-active' : '' }}">Study Library</a>
+                <a href="{{ route('student.certificates') }}" class="{{ request()->routeIs('student.certificates*') ? 'portal-active' : '' }}">My Certificates</a>
                 <a href="{{ route('student.profile') }}" class="{{ request()->routeIs('student.profile*') ? 'portal-active' : '' }}">My Profile</a>
                 <a href="{{ route('student.fees') }}" class="{{ request()->routeIs('student.fees*') ? 'portal-active' : '' }}">My Fees</a>
             @endif

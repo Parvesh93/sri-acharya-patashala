@@ -10,6 +10,7 @@ use App\Http\Controllers\AdmissionController;
 use App\Http\Controllers\FeeController;
 use App\Http\Controllers\GatewaySettingsController;
 use App\Http\Controllers\DonationController;
+use App\Http\Controllers\CertificateController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SiteController::class,'home'])->name('home');
@@ -22,6 +23,7 @@ Route::post('/donate/order', [DonationController::class,'order'])->middleware('t
 Route::post('/donate/{donation}/verify', [DonationController::class,'verify'])->middleware('throttle:10,1')->name('donate.verify');
 Route::post('/donate/{donation}/reconcile', [DonationController::class,'reconcile'])->middleware('throttle:10,1')->name('donate.reconcile');
 Route::get('/donate/{donation}/receipt', [DonationController::class,'receipt'])->name('donate.receipt');
+Route::get('/verify-certificate', [CertificateController::class,'verify'])->middleware('throttle:20,1')->name('certificates.verify');
 Route::get('/contact', [SiteController::class,'contact'])->name('contact');
 Route::post('/contact', [SiteController::class,'submitContact'])->middleware('throttle:5,1')->name('contact.submit');
 Route::middleware('guest')->group(function () {
@@ -45,6 +47,10 @@ Route::middleware(['auth','role:admin'])->prefix('admin')->name('admin.')->group
     Route::post('/fees/{fee}/offline', [FeeController::class,'offline'])->name('fees.offline');
     Route::post('/fees/{fee}/reconcile', [FeeController::class,'reconcile'])->name('fees.reconcile');
     Route::get('/fees/{fee}/receipt', [FeeController::class,'receipt'])->name('fees.receipt');
+    Route::get('/certificates', [CertificateController::class,'admin'])->name('certificates');
+    Route::post('/certificates', [CertificateController::class,'issue'])->name('certificates.issue');
+    Route::post('/certificates/{certificate}/revoke', [CertificateController::class,'revoke'])->name('certificates.revoke');
+    Route::get('/certificates/{certificate}/print', [CertificateController::class,'print'])->name('certificates.print');
     Route::get('/students', [StudentManagementController::class,'index'])->name('students');
     Route::post('/students', [StudentManagementController::class,'store'])->name('students.store');
     Route::get('/students/{student}/edit', [StudentManagementController::class,'edit'])->name('students.edit');
@@ -65,6 +71,8 @@ Route::middleware(['auth','role:admin'])->prefix('admin')->name('admin.')->group
 });
 Route::middleware(['auth','role:student'])->prefix('student')->name('student.')->group(function () {
     Route::get('/', [StudentController::class,'index'])->name('index');
+    Route::get('/certificates', [CertificateController::class,'student'])->name('certificates');
+    Route::get('/certificates/{certificate}/print', [CertificateController::class,'print'])->name('certificates.print');
     Route::get('/library', [StudentController::class,'library'])->name('library');
     Route::get('/profile', [StudentController::class,'profile'])->name('profile');
     Route::put('/profile', [StudentController::class,'updateProfile'])->name('profile.update');
