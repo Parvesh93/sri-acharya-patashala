@@ -6,6 +6,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\StudentManagementController;
 use App\Http\Controllers\ProgrammeController;
+use App\Http\Controllers\AdmissionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SiteController::class,'home'])->name('home');
@@ -35,7 +36,10 @@ Route::middleware(['auth','role:admin'])->prefix('admin')->name('admin.')->group
     Route::post('/materials', [AdminController::class,'storeMaterial'])->name('materials.store');
     Route::delete('/materials/{material}', [AdminController::class,'deleteMaterial'])->name('materials.delete');
     Route::get('/enquiries', [AdminController::class,'enquiries'])->name('enquiries');
-    Route::get('/admission-enquiries', [AdminController::class,'admissionEnquiries'])->name('admission-enquiries');
+    Route::get('/admission-enquiries', [AdmissionController::class,'index'])->name('admission-enquiries');
+    Route::get('/admission-enquiries/{admission}', [AdmissionController::class,'show'])->name('admissions.show');
+    Route::post('/admission-enquiries/{admission}/approve', [AdmissionController::class,'approve'])->name('admissions.approve');
+    Route::post('/admission-enquiries/{admission}/reject', [AdmissionController::class,'reject'])->name('admissions.reject');
 });
 Route::middleware(['auth','role:student'])->prefix('student')->name('student.')->group(function () {
     Route::get('/', [StudentController::class,'index'])->name('index');
