@@ -14,6 +14,7 @@ use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
 
+Route::post('/language', [\App\Http\Controllers\LocaleController::class,'update'])->name('locale.update');
 Route::get('/', [SiteController::class,'home'])->name('home');
 Route::get('/about', [SiteController::class,'about'])->name('about');
 Route::get('/education', [SiteController::class,'education'])->name('education');

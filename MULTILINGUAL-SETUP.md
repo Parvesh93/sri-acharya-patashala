@@ -1,0 +1,2 @@
+# Public website localization
+English is default. Kannada and Hindi selectable via header; session preserves choice. Public static copy uses Laravel language files in lang/{en,kn,hi}/site.php. Dynamic database content (subjects, programmes, project descriptions, donation purposes) remains in original language, as do admin/student dashboards, legal/transactional records, certain labels, validation messages and captions. Draft translations need native-speaker and client review. No third-party translation service or new migration.
