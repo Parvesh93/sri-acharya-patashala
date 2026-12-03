@@ -53,6 +53,10 @@ Route::middleware(['auth','role:admin'])->prefix('admin')->name('admin.')->group
 });
 Route::middleware(['auth','role:student'])->prefix('student')->name('student.')->group(function () {
     Route::get('/', [StudentController::class,'index'])->name('index');
+    Route::get('/library', [StudentController::class,'library'])->name('library');
+    Route::get('/profile', [StudentController::class,'profile'])->name('profile');
+    Route::put('/profile', [StudentController::class,'updateProfile'])->name('profile.update');
+    Route::put('/password', [StudentController::class,'password'])->middleware('throttle:5,1')->name('password.update');
     Route::get('/fees', [FeeController::class,'student'])->name('fees');
     Route::post('/fees/{fee}/order', [FeeController::class,'order'])->middleware('throttle:10,1')->name('fees.order');
     Route::post('/fees/{fee}/verify', [FeeController::class,'verify'])->middleware('throttle:10,1')->name('fees.verify');
