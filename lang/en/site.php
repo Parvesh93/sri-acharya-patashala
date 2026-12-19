@@ -233,4 +233,13 @@ return [
     'film_title' => 'An introduction to Sri Acharya Patashala',
     'film_description' => 'Discover the spirit of the Patashala through its introductory film, featuring the blessings of Sri Sri Sri Shatakopa Ramanuja Jeeyar.',
     'film_watch' => 'Watch on YouTube',
+    'campus_label' => 'Gurukula life',
+    'campus_heading' => 'Learning beyond the classroom',
+    'campus_gallery' => 'Explore photo gallery',
+    'campus_games' => 'Indoor games',
+    'campus_games_desc' => 'Building friendships through play and teamwork.',
+    'campus_skills' => 'Practical life skills',
+    'campus_skills_desc' => 'Learning responsibility through everyday activities.',
+    'campus_learning' => 'Learning together',
+    'campus_learning_desc' => 'Growing through shared study and experience.',
 ];
