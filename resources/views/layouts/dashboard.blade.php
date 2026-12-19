@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>@yield('title') | Sri Acharya Patashala</title>
     <link rel="stylesheet" href="{{ asset('css/patashala.css').'?v=projects1' }}">
-<link rel="stylesheet" href="{{ asset('css/redesign.css').'?v=6d' }}"></head>
+<link rel="stylesheet" href="{{ asset('css/redesign.css').'?v=premium1' }}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet"></head>
 <body class="dashboard-body {{ auth()->user()->role === 'student' ? 'student-workspace' : 'admin-workspace' }}">
     <div class="dashboard-shell">
         <aside class="sidebar" id="portal-navigation">
