@@ -211,4 +211,13 @@ return [
     'history' => 'Our History',
     'admission_confirmation' => 'Application submitted',
     'admission_received' => 'Your application has been received for review. This does not confirm admission. The institution will contact you about the next steps.',
+    'faculty' => 'Teaching Faculty',
+    'team' => 'Our Team',
+    'sanathanam' => 'Sanathanam',
+    'sri_vaishnavam' => 'Sri Vaishnavam',
+    'satsangam' => 'Satsangam',
+    'people_note' => 'Contact the institution for the current faculty and team directory.',
+    'sanathanam_intro' => 'Sanatana Dharma encompasses diverse traditions of spiritual practice, ethical living and sacred learning. The Patashala draws on this heritage in its educational mission.',
+    'sri_vaishnavam_intro' => 'Sri Vaishnavam is a devotional tradition centred on Sriman Narayana and Sri, with a rich heritage of scripture, devotion and service.',
+    'satsangam_intro' => 'Satsangam refers to gathering in the company of others for spiritual reflection, learning and devotion.',
 ];

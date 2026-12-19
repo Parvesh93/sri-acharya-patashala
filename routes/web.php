@@ -21,6 +21,11 @@ Route::get('/gallery/{album}', [SiteController::class,'album'])->name('gallery.a
 Route::get('/programmes/{programme}', [SiteController::class,'programme'])->name('programme');
 Route::view('/about/mission-vision','site.mission-vision')->name('mission-vision');
 Route::view('/about/history','site.history')->name('history');
+Route::view('/about/faculty','site.faculty')->name('faculty');
+Route::view('/about/team','site.team')->name('team');
+Route::view('/traditions/sanathanam','site.sanathanam')->name('sanathanam');
+Route::view('/traditions/sri-vaishnavam','site.sri-vaishnavam')->name('sri-vaishnavam');
+Route::view('/traditions/satsangam','site.satsangam')->name('satsangam');
 Route::view('/admissions/confirmation','site.admission-confirmation')->name('admissions.confirmation');
 Route::get('/about', [SiteController::class,'about'])->name('about');
 Route::view('/management','site.management')->name('management');

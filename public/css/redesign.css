@@ -144,3 +144,5 @@ body:not(.dashboard-body) .notice{border-radius:12px}
 @media(prefers-reduced-motion:reduce){.admin-action{transition:none}}
 
 .about-links .info-card{display:block;padding:24px;background:#fffdf9;border:1px solid #e7ded5}.about-links h3{margin:0}.admission-confirmation{max-width:720px;margin:auto;text-align:center}.confirmation-mark{display:grid;place-items:center;margin:0 auto 20px;width:64px;height:64px;border-radius:50%;background:#e6f1e8;color:#285b36;font-size:32px}.admission-confirmation h1{font-size:clamp(28px,4vw,44px)}.admission-confirmation .btn{margin:8px 4px}
+
+.people-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px}.people-grid .management-card{margin:0}.people-note{margin:24px 0}.institution-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px;margin-top:24px}.institution-directory a{display:block;padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--maroon)}
