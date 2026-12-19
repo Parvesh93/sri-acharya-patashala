@@ -244,4 +244,7 @@ return [
     'campus_learning_desc' => 'Growing through shared study and experience.',
     'support_headline' => 'Help preserve a timeless tradition.',
     'support_cta' => 'Support the Patashala',
+    'footer_institution' => 'Our institution',
+    'footer_learning' => 'Learning & resources',
+    'footer_heritage' => 'Our traditions',
 ];

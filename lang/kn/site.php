@@ -244,4 +244,7 @@ return [
     'campus_learning_desc' => 'ಹಂಚಿಕೊಂಡ ಅಧ್ಯಯನ ಮತ್ತು ಅನುಭವದ ಮೂಲಕ ಬೆಳೆಯುವುದು.',
     'support_headline' => 'ಕಾಲಾತೀತ ಪರಂಪರೆಯನ್ನು ಉಳಿಸಲು ನೆರವಾಗಿ.',
     'support_cta' => 'ಪಾಠಶಾಲೆಗೆ ಬೆಂಬಲ ನೀಡಿ',
+    'footer_institution' => 'ನಮ್ಮ ಸಂಸ್ಥೆ',
+    'footer_learning' => 'ಶಿಕ್ಷಣ ಮತ್ತು ಸಂಪನ್ಮೂಲಗಳು',
+    'footer_heritage' => 'ನಮ್ಮ ಪರಂಪರೆಗಳು',
 ];

@@ -244,4 +244,7 @@ return [
     'campus_learning_desc' => 'साझा अध्ययन और अनुभव से विकास।',
     'support_headline' => 'एक शाश्वत परंपरा के संरक्षण में सहयोग करें।',
     'support_cta' => 'पाठशाला का सहयोग करें',
+    'footer_institution' => 'हमारी संस्था',
+    'footer_learning' => 'शिक्षा और संसाधन',
+    'footer_heritage' => 'हमारी परंपराएँ',
 ];
