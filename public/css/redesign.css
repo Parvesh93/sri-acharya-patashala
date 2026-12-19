@@ -114,3 +114,31 @@ body:not(.dashboard-body) .notice{border-radius:12px}
 .student-workspace .programme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 @media(max-width:900px){.student-workspace .dashboard-shell{display:block}.student-workspace .sidebar{display:none;position:static;height:auto}.student-workspace.portal-open .sidebar{display:flex}.student-workspace .portal-menu{display:inline-block;border:1px solid #ded3ce;border-radius:6px;background:white;padding:8px;margin-right:8px;color:#741c30}.student-workspace .student-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.student-workspace .portal-breadcrumb{display:none}}
 @media(max-width:600px){.student-workspace .student-welcome{padding:22px}.student-workspace .welcome-symbol{display:none}.student-workspace .student-overview-grid,.student-workspace .student-library-grid,.student-workspace .programme-grid{grid-template-columns:1fr}.student-workspace .student-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.student-workspace .student-filters input,.student-workspace .student-filters select{width:100%}.student-section-heading span{display:none}}
+
+/* Phase 5: administrative workspace */
+.admin-workspace .dashboard-shell{grid-template-columns:248px minmax(0,1fr)}
+.admin-workspace .sidebar{position:sticky;top:0;height:100vh;overflow-y:auto}
+.admin-workspace .sidebar-label{display:block}
+.admin-workspace .sidebar>a:not(.brand){border-left:0}
+.admin-workspace .dashboard-main{max-width:1600px;width:100%;margin:0 auto}
+.admin-welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px;border-radius:14px;background:linear-gradient(115deg,#f8e9e8,#fffaf4);border:1px solid #ead8d5}
+.admin-welcome h1{font-size:clamp(26px,3vw,36px);margin:8px 0;color:#741c30}.admin-welcome p{margin:0;color:#68534f}
+.admin-workspace .admin-metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.admin-action-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px}
+.admin-action{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;transition:border-color .2s,transform .2s}.admin-action h3{font-size:17px;margin:0 0 8px}.admin-action p{font-size:13px;color:#756b65;margin:0}.admin-action>span{color:#741c30}.admin-action:hover{border-color:#b87984;transform:translateY(-2px)}
+.admin-workspace .dash-panels{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px}
+.admin-workspace .panel,.admin-workspace .form-card{min-width:0;overflow-wrap:anywhere;padding:24px}
+.admin-workspace .form-card input:not([type=checkbox]):not([type=radio]),.admin-workspace .form-card select,.admin-workspace .form-card textarea,.admin-workspace .student-filters input,.admin-workspace .student-filters select{min-height:42px;border:1px solid #ddd5ce;border-radius:7px;padding:10px;max-width:100%;background:#fff}
+.admin-workspace .student-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.admin-workspace .resource-line,.admin-workspace .fee-entry,.admin-workspace .enquiry{padding:16px 0;border-bottom:1px solid #eee8e3;gap:12px}
+.admin-workspace .resource-line>div{min-width:0;overflow-wrap:anywhere}
+.admin-workspace .stat-card strong{font-size:clamp(20px,2.2vw,29px);overflow-wrap:anywhere}
+.admin-workspace .stat-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}
+.admin-workspace .programme-grid{gap:20px}
+.admin-workspace .admission-status{border-radius:20px;padding:5px 10px}
+.admin-workspace .student-pagination{flex-wrap:wrap;gap:10px}
+.admin-workspace .form-card :focus-visible,.admin-workspace .student-filters :focus-visible{outline:2px solid #b87984;outline-offset:2px}
+@media(max-width:1150px){.admin-workspace .dash-panels{grid-template-columns:1fr}}
+@media(max-width:900px){.admin-workspace .dashboard-shell{display:block}.admin-workspace .sidebar{display:none;position:static;height:auto}.admin-workspace.portal-open .sidebar{display:flex}.admin-workspace .portal-menu{display:inline-block;border:1px solid #ded3ce;border-radius:6px;background:white;padding:8px;margin-right:8px;color:#741c30}.admin-workspace .portal-breadcrumb{display:none}}
+@media(max-width:600px){.admin-welcome{align-items:flex-start;flex-direction:column;padding:20px}.admin-workspace .panel,.admin-workspace .form-card{padding:16px}.admin-workspace .student-filters input,.admin-workspace .student-filters select{width:100%}.admin-workspace .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-workspace .resource-line{flex-wrap:wrap}.admin-workspace .admission-actions{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.admin-action{transition:none}}

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>@yield('title') | Sri Acharya Patashala</title>
     <link rel="stylesheet" href="{{ asset('css/patashala.css').'?v=projects1' }}">
-<link rel="stylesheet" href="{{ asset('css/redesign.css').'?v=4' }}"></head>
+<link rel="stylesheet" href="{{ asset('css/redesign.css').'?v=5' }}"></head>
 <body class="dashboard-body {{ auth()->user()->role === 'student' ? 'student-workspace' : 'admin-workspace' }}">
     <div class="dashboard-shell">
         <aside class="sidebar" id="portal-navigation">
@@ -17,7 +17,7 @@
                 @foreach(['Workspace'=>['admin.index'=>'Overview','admin.admission-enquiries'=>'Admissions','admin.students'=>'Students'],'Academics'=>['admin.programmes'=>'Programmes','admin.courses'=>'Subjects','admin.materials'=>'Study materials'],'Records'=>['admin.fees'=>'Fees','admin.donations'=>'Donations','admin.certificates'=>'Certificates'],'Institution'=>['admin.projects'=>'Projects & activities','admin.enquiries'=>'Enquiries','admin.settings.payments'=>'Payment settings']] as $group=>$links)
                     <p class="sidebar-label">{{ $group }}</p>
                     @foreach($links as $route=>$label)
-                        <a href="{{ route($route) }}" class="{{ request()->routeIs($route,$route.'.*') ? 'portal-active' : '' }}">{{ $label }}</a>
+                        <a href="{{ route($route) }}" class="{{ request()->routeIs($route,$route.'.*') || ($route === 'admin.admission-enquiries' && request()->routeIs('admin.admissions.*')) ? 'portal-active' : '' }}">{{ $label }}</a>
                     @endforeach
                 @endforeach
             @else
