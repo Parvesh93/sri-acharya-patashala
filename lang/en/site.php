@@ -229,4 +229,8 @@ return [
     'marquee_values' => 'Values for Life',
     'marquee_pause' => 'Pause scrolling',
     'marquee_play' => 'Resume scrolling',
+    'film_label' => 'Discover our institution',
+    'film_title' => 'An introduction to Sri Acharya Patashala',
+    'film_description' => 'Discover the spirit of the Patashala through its introductory film, featuring the blessings of Sri Sri Sri Shatakopa Ramanuja Jeeyar.',
+    'film_watch' => 'Watch on YouTube',
 ];
