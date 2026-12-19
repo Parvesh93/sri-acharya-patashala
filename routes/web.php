@@ -78,15 +78,18 @@ Route::middleware(['auth','role:admin'])->prefix('admin')->name('admin.')->group
     Route::delete('/projects/{project}/images/{image}', [ProjectController::class,'deleteImage'])->name('projects.images.delete');
     Route::get('/projects/{project}/images/{image}', [ProjectController::class,'adminImage'])->name('projects.images.show');
     Route::get('/students', [StudentManagementController::class,'index'])->name('students');
+    Route::get('/students/create', [StudentManagementController::class,'index'])->name('students.create');
     Route::post('/students', [StudentManagementController::class,'store'])->name('students.store');
     Route::get('/students/{student}/edit', [StudentManagementController::class,'edit'])->name('students.edit');
     Route::put('/students/{student}', [StudentManagementController::class,'update'])->name('students.update');
     Route::get('/programmes', [ProgrammeController::class,'index'])->name('programmes');
     Route::put('/programmes/{programme}', [ProgrammeController::class,'update'])->name('programmes.update');
     Route::get('/courses', [AdminController::class,'courses'])->name('courses');
+    Route::get('/courses/create', [AdminController::class,'courses'])->name('courses.create');
     Route::post('/courses', [AdminController::class,'storeCourse'])->name('courses.store');
     Route::delete('/courses/{course}', [AdminController::class,'deleteCourse'])->name('courses.delete');
     Route::get('/materials', [AdminController::class,'materials'])->name('materials');
+    Route::get('/materials/create', [AdminController::class,'materials'])->name('materials.create');
     Route::post('/materials', [AdminController::class,'storeMaterial'])->name('materials.store');
     Route::delete('/materials/{material}', [AdminController::class,'deleteMaterial'])->name('materials.delete');
     Route::get('/enquiries', [AdminController::class,'enquiries'])->name('enquiries');

@@ -4,24 +4,11 @@
 <div class="eyebrow">STUDENT MANAGEMENT</div>
 <h1 class="dash-title">Students</h1>
 <p class="muted">Create accounts, assign programmes and manage access.</p>
+@if(request()->routeIs('admin.students.create'))
+<a class="mini-link" href="{{ route('admin.students') }}">← Back to students</a><div class="admin-create-form">@include('admin.partials.students-form')</div>
+@else
 <div class="dash-panels">
-    <div class="form-card">
-        <h3>Add student</h3>
-        <form method="post" action="{{ route('admin.students.store') }}">
-            @csrf
-            <label>Full name<input name="name" value="{{ old('name') }}" required maxlength="120"></label>
-            <label>Email<input name="email" type="email" value="{{ old('email') }}" required></label>
-            <label>Programme<select name="programme_id" required>
-                <option value="">Select programme</option>
-                @foreach($programmes as $programme)
-                    <option value="{{ $programme->id }}" @selected(old('programme_id') == $programme->id)>{{ $programme->title }}</option>
-                @endforeach
-            </select></label>
-            <label>Initial password (minimum 12 characters)<input name="password" type="password" minlength="12" maxlength="72" autocomplete="new-password" required></label>
-            <label>Confirm password<input name="password_confirmation" type="password" autocomplete="new-password" required></label>
-            <button class="btn btn-maroon" type="submit">Create student account</button>
-        </form>
-    </div>
+    <div class="panel"><h3>Add student</h3><a class="btn btn-maroon" href="{{ route('admin.students.create') }}">Add student ↗</a></div>
     <div class="panel">
         <h3>Student directory</h3>
         <form class="student-filters" method="get" action="{{ route('admin.students') }}">
@@ -62,4 +49,6 @@
         </div>
     </div>
 </div>
+
+@endif
 @endsection

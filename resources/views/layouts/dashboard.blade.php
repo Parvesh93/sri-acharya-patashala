@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>@yield('title') | Sri Acharya Patashala</title>
     <link rel="stylesheet" href="{{ asset('css/patashala.css').'?v=projects1' }}">
-<link rel="stylesheet" href="{{ asset('css/redesign.css').'?v=5' }}"></head>
+<link rel="stylesheet" href="{{ asset('css/redesign.css').'?v=6d' }}"></head>
 <body class="dashboard-body {{ auth()->user()->role === 'student' ? 'student-workspace' : 'admin-workspace' }}">
     <div class="dashboard-shell">
         <aside class="sidebar" id="portal-navigation">
