@@ -9,7 +9,7 @@
 @endif
 <div class="panel">
  @forelse($fees as $fee)
-  <div class="fee-entry">
+  <div class="fee-entry"><span class="fee-state {{ $fee->status === 'paid' ? 'fee-paid' : '' }}">{{ ucfirst($fee->status) }}</span>
    <h3>{{ $fee->label }} · ₹{{ $fee->amount() }}</h3>
    <p>{{ $fee->number() }} · {{ $fee->programme_title }} · {{ ucfirst($fee->status) }}{{ $fee->is_test?' · TEST':'' }}</p>
    <p class="muted">Due: {{ $fee->due_date?->format('d M Y') ?? 'Not specified' }}</p>

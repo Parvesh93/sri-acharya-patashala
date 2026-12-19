@@ -5,7 +5,7 @@
 <p class="muted">Completion certificates issued by the institution appear here.</p>
 <div class="student-library-grid">
  @forelse($certificates as $certificate)
-  <article class="panel library-card"><div class="eyebrow">{{ $certificate->number() }}</div><h3>{{ $certificate->programme_title }}</h3><p>Completed on {{ $certificate->completed_on->format('d M Y') }}<br>Issued on {{ $certificate->issued_on->format('d M Y') }}</p>
+  <article class="panel library-card certificate-card"><div class="resource-icon" aria-hidden="true">◇</div><div class="eyebrow">{{ $certificate->number() }}</div><h3>{{ $certificate->programme_title }}</h3><p>Completed on {{ $certificate->completed_on->format('d M Y') }}<br>Issued on {{ $certificate->issued_on->format('d M Y') }}</p>
    @if($certificate->revoked_at)
     <span class="admission-status rejected">Revoked — contact administration</span>
    @else

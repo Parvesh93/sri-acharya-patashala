@@ -88,3 +88,29 @@ body:not(.dashboard-body) .contact-lines>div{padding:16px 18px;border:1px solid 
 body:not(.dashboard-body) .notice{border-radius:12px}
 #application{scroll-margin-top:100px}
 @media(max-width:780px){body:not(.dashboard-body) .inner-hero.phase3-hero{padding:28px 0 38px}body:not(.dashboard-body) .photo-inner-hero.phase3-hero>.container{grid-template-columns:1fr;gap:16px}body:not(.dashboard-body) .phase3-hero .section-photo{height:220px}.page-crumb{margin-bottom:4px}body:not(.dashboard-body) .form-grid{grid-template-columns:1fr}}
+
+/* Phase 4: student workspace */
+.student-workspace .dashboard-shell{grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.student-workspace .sidebar{position:sticky;top:0;height:100vh;overflow-y:auto}
+.portal-top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e5e0da}
+.portal-breadcrumb{font-size:13px;color:#756b65}
+.portal-user{display:flex;align-items:center;gap:10px;min-width:0}.portal-user strong,.portal-user small{display:block;overflow-wrap:anywhere}.portal-user strong{font-size:13px;color:#302726}.portal-user small{font-size:11px;color:#756b65}
+.portal-avatar{display:grid;place-items:center;flex-shrink:0;width:40px;height:40px;border-radius:50%;background:#f3e4e5;color:#741c30;font-weight:700}
+.portal-menu{display:none}
+.student-workspace .student-welcome{position:relative;overflow:hidden;padding:32px;min-height:180px;color:white}
+.student-workspace .student-welcome h1{color:white;font-size:clamp(26px,3vw,38px)}
+.student-workspace .student-welcome p{color:#f5dce1}
+.student-section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 14px}.student-section-heading h2{font-size:20px;margin:0}.student-section-heading span{font-size:12px;color:#756b65}
+.student-workspace .student-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.metric-symbol,.resource-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:#f4e8e9;color:#741c30;font-size:21px;margin-bottom:14px}
+.student-workspace .stat-card strong{font-size:clamp(19px,2vw,28px);overflow-wrap:anywhere}
+.student-workspace .student-overview-grid{gap:20px;margin-top:24px}
+.student-workspace .resource-line{padding:14px 0;border-bottom:1px solid #eee8e3;gap:12px}
+.student-workspace .student-quick-grid{gap:14px}.student-workspace .student-quick-grid .panel:hover{border-color:#b87984}
+.student-workspace .library-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.student-workspace .library-card .btn{margin-top:auto}
+.student-workspace .student-filters{gap:12px;flex-wrap:wrap}.student-workspace .student-filters input,.student-workspace .student-filters select{min-height:44px;border-radius:7px;border:1px solid #ddd5ce;padding:10px;max-width:100%}
+.student-workspace .fee-entry{position:relative;padding:22px 0;border-bottom:1px solid #e9e3de}.fee-state{display:inline-block;font-size:12px;padding:5px 10px;border-radius:20px;background:#f7edda;color:#81551d;margin-bottom:8px}.fee-state.fee-paid{background:#e6f1e8;color:#285b36}
+.profile-heading{display:flex;align-items:center;gap:16px;margin-bottom:20px}.profile-heading h3,.profile-heading p{margin:0}.profile-heading .portal-avatar{width:58px;height:58px;font-size:24px}
+.student-workspace .programme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.student-workspace .dashboard-shell{display:block}.student-workspace .sidebar{display:none;position:static;height:auto}.student-workspace.portal-open .sidebar{display:flex}.student-workspace .portal-menu{display:inline-block;border:1px solid #ded3ce;border-radius:6px;background:white;padding:8px;margin-right:8px;color:#741c30}.student-workspace .student-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.student-workspace .portal-breadcrumb{display:none}}
+@media(max-width:600px){.student-workspace .student-welcome{padding:22px}.student-workspace .welcome-symbol{display:none}.student-workspace .student-overview-grid,.student-workspace .student-library-grid,.student-workspace .programme-grid{grid-template-columns:1fr}.student-workspace .student-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.student-workspace .student-filters input,.student-workspace .student-filters select{width:100%}.student-section-heading span{display:none}}

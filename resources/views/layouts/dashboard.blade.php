@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>@yield('title') | Sri Acharya Patashala</title>
     <link rel="stylesheet" href="{{ asset('css/patashala.css').'?v=projects1' }}">
-<link rel="stylesheet" href="{{ asset('css/redesign.css').'?v=1' }}"></head>
-<body class="dashboard-body">
+<link rel="stylesheet" href="{{ asset('css/redesign.css').'?v=4' }}"></head>
+<body class="dashboard-body {{ auth()->user()->role === 'student' ? 'student-workspace' : 'admin-workspace' }}">
     <div class="dashboard-shell">
-        <aside class="sidebar">
+        <aside class="sidebar" id="portal-navigation">
             <a class="brand" href="{{ route('home') }}">
                 <span class="brand-symbol">श्री</span>
-                <span><strong>SRI ACHARYA</strong><small>ADMIN &amp; STUDENT PORTAL</small></span>
+                <span><strong>SRI ACHARYA</strong><small>{{ auth()->user()->role === 'student' ? 'STUDENT PORTAL' : 'ADMIN PORTAL' }}</small></span>
             </a>
             @if(auth()->user()->role === 'admin')
                 @foreach(['Workspace'=>['admin.index'=>'Overview','admin.admission-enquiries'=>'Admissions','admin.students'=>'Students'],'Academics'=>['admin.programmes'=>'Programmes','admin.courses'=>'Subjects','admin.materials'=>'Study materials'],'Records'=>['admin.fees'=>'Fees','admin.donations'=>'Donations','admin.certificates'=>'Certificates'],'Institution'=>['admin.projects'=>'Projects & activities','admin.enquiries'=>'Enquiries','admin.settings.payments'=>'Payment settings']] as $group=>$links)
@@ -21,10 +21,10 @@
                     @endforeach
                 @endforeach
             @else
-                <p class="sidebar-label">Student portal</p>
+                <p class="sidebar-label">Learning</p>
                 <a href="{{ route('student.index') }}" class="{{ request()->routeIs('student.index') ? 'portal-active' : '' }}">Overview</a>
                 <a href="{{ route('student.library') }}" class="{{ request()->routeIs('student.library','student.download') ? 'portal-active' : '' }}">Study Library</a>
-                <a href="{{ route('student.certificates') }}" class="{{ request()->routeIs('student.certificates*') ? 'portal-active' : '' }}">My Certificates</a>
+                <p class="sidebar-label">My records</p><a href="{{ route('student.certificates') }}" class="{{ request()->routeIs('student.certificates*') ? 'portal-active' : '' }}">My Certificates</a>
                 <a href="{{ route('student.profile') }}" class="{{ request()->routeIs('student.profile*') ? 'portal-active' : '' }}">My Profile</a>
                 <a href="{{ route('student.fees') }}" class="{{ request()->routeIs('student.fees*') ? 'portal-active' : '' }}">My Fees</a>
             @endif
@@ -35,10 +35,7 @@
             </form>
         </aside>
         <div class="dashboard-main">
-            <div class="dashboard-top">
-                Welcome, {{ auth()->user()->name }}
-                <span>{{ ucfirst(auth()->user()->role) }} account</span>
-            </div>
+            <div class="dashboard-top portal-top"><div><button class="portal-menu" type="button" aria-controls="portal-navigation" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.body.classList.toggle('portal-open'))">☰ Menu</button><span class="portal-breadcrumb">{{ ucfirst(auth()->user()->role) }} portal / @yield('title')</span></div><div class="portal-user"><span class="portal-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name,0,1)) }}</span><span><strong>{{ auth()->user()->name }}</strong><small>{{ ucfirst(auth()->user()->role) }} account</small></span></div></div>
             @if(session('success'))
                 <div class="flash">{{ session('success') }}</div>
             @endif

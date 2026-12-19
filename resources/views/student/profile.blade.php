@@ -3,7 +3,7 @@
 @section('content')
 <div class="eyebrow">MY ACCOUNT</div><h1 class="dash-title">My profile</h1>
 <div class="panel admission-details">
- <h3>Student information</h3>
+ <div class="profile-heading"><span class="portal-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($student->name,0,1)) }}</span><div><h3>{{ $student->name }}</h3><p class="muted">Student information</p></div></div>
  <dl>
   <dt>Student ID</dt><dd>SAP-{{ str_pad($student->id,5,'0',STR_PAD_LEFT) }}</dd>
   <dt>Registered name</dt><dd>{{ $student->name }}</dd>
