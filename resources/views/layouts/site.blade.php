@@ -1,6 +1,17 @@
 <!doctype html>
-<html lang="{{ app()->getLocale() }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#651e25"><title>@yield('title','Sri Acharya Patashala') | Sri Acharya Patashala</title><meta name="description" content="Sri Acharya Patashala: Integrated Vedic education rooted in the Gurukula tradition in Melukote, Karnataka."><link rel="stylesheet" href="{{ asset('css/patashala.css').'?v=redesign1' }}"><link rel="stylesheet" href="{{ asset('css/redesign.css').'?v=abouthero2' }}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet"></head>
-<body>
+<html lang="{{ app()->getLocale() }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#651e25"><title>@yield('title','Sri Acharya Patashala') | Sri Acharya Patashala</title><meta name="description" content="Sri Acharya Patashala: Integrated Vedic education rooted in the Gurukula tradition in Melukote, Karnataka."><link rel="stylesheet" href="{{ asset('css/patashala.css').'?v=redesign1' }}"><link rel="stylesheet" href="{{ asset('css/redesign.css').'?v=innerbanner1' }}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet"></head>
+@php
+$bannerPhotos = [
+ 'education'=>'b-3.webp','admissions'=>'b-3.webp','programme'=>'b-3.webp',
+ 'management'=>'b-1.webp','faculty'=>'b-1.webp','team'=>'b-5.webp',
+ 'mission-vision'=>'b-1.webp','history'=>'b-1.webp',
+ 'sanathanam'=>'b-4.webp','sri-vaishnavam'=>'b-1.webp','satsangam'=>'b-5.webp',
+ 'projects'=>'b-2.webp','projects.show'=>'b-2.webp','gallery'=>'b-5.webp','gallery.album'=>'b-5.webp',
+ 'donate'=>'b-5.webp','contact'=>'b-1.webp','certificates.verify'=>'b-3.webp'
+];
+$bannerPhoto = $bannerPhotos[request()->route()?->getName()] ?? 'b-1.webp';
+@endphp
+<body style="--internal-banner-photo:url('{{ asset('images/Home/'.$bannerPhoto) }}')">
 <div class="topbar"><div class="container topbar-inner"><span>ॐ &nbsp; {{ __('site.ui_17') }}</span><span><a href="mailto:admin@acharyapatashala.com">admin@acharyapatashala.com</a> <i>·</i> <a href="tel:+917411217817">+91 74112 17817</a></span><form class="locale-switch" method="post" action="{{ route('locale.update') }}">
 @csrf
 <label class="locale-label" for="site-locale">Language</label><select id="site-locale" name="locale" onchange="this.form.submit()" aria-label="Website language">

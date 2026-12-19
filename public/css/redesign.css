@@ -237,3 +237,21 @@ body:not(.dashboard-body) .inner-hero.about-editorial-hero{background:#321820!im
 /* Full-bleed About hero image: override inherited internal-page image height */
 body:not(.dashboard-body) .inner-hero.about-editorial-hero .institution-photo{position:absolute;inset:0;width:100%;height:100%;max-height:none;max-width:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden}
 body:not(.dashboard-body) .inner-hero.about-editorial-hero .institution-photo .section-photo{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:100%;max-height:none;max-width:none;object-fit:cover;border-radius:0}
+
+/* Shared photographic masthead for public internal pages; About retains its approved design. */
+body:not(.dashboard-body) .inner-hero.phase3-hero:not(.about-editorial-hero){position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(380px,29vw,520px);padding:0;background:#321820!important;color:white}
+.inner-hero.phase3-hero:not(.about-editorial-hero)::before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--internal-banner-photo);background-size:cover;background-position:center 42%;background-repeat:no-repeat;pointer-events:none}
+.inner-hero.phase3-hero:not(.about-editorial-hero)::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#25141bf5 0%,#321820e0 28%,#32182099 58%,#32182020 100%);pointer-events:none}
+body:not(.dashboard-body) .inner-hero.phase3-hero:not(.about-editorial-hero)>.container{display:block;position:relative;padding-block:30px 58px}
+.inner-hero.phase3-hero:not(.about-editorial-hero) .page-crumb{display:flex;flex-wrap:wrap;color:#f5e8df;margin-bottom:48px}
+.inner-hero.phase3-hero:not(.about-editorial-hero) .page-crumb a{color:#f2d6a5}
+.inner-hero.phase3-hero:not(.about-editorial-hero) .inner-hero-copy{max-width:690px}
+body:not(.dashboard-body) .inner-hero.phase3-hero:not(.about-editorial-hero) h1{color:white!important;font-size:clamp(34px,4vw,60px);line-height:1.15;font-weight:750;letter-spacing:-.035em;max-width:760px;overflow-wrap:anywhere}
+body:not(.dashboard-body) .inner-hero.phase3-hero:not(.about-editorial-hero) h1 em{color:#f2d6a5;font-style:normal;font-weight:inherit}
+body:not(.dashboard-body) .inner-hero.phase3-hero:not(.about-editorial-hero) p{color:#f5e8df!important;font-size:clamp(15px,1.2vw,18px);max-width:600px}
+.inner-hero.phase3-hero:not(.about-editorial-hero) .eyebrow.light{color:#f2d6a5}
+.inner-hero.phase3-hero:not(.about-editorial-hero) .institution-photo{display:none}
+.inner-hero.phase3-hero:not(.about-editorial-hero)>.container::after{content:"";display:block;width:56px;height:3px;background:#d5ae70;margin-top:24px}
+.inner-hero.phase3-hero:not(.about-editorial-hero) .btn-maroon{background:#f2d6a5;color:#321820;border-color:#f2d6a5}
+@media(max-width:780px){body:not(.dashboard-body) .inner-hero.phase3-hero:not(.about-editorial-hero){min-height:360px;align-items:flex-end}.inner-hero.phase3-hero:not(.about-editorial-hero)::before{background-position:58% center}.inner-hero.phase3-hero:not(.about-editorial-hero)::after{background:linear-gradient(0deg,#25141bf5,#321820b8 55%,#32182030)}body:not(.dashboard-body) .inner-hero.phase3-hero:not(.about-editorial-hero)>.container{padding-block:24px 32px}.inner-hero.phase3-hero:not(.about-editorial-hero) .page-crumb{margin-bottom:65px}body:not(.dashboard-body) .inner-hero.phase3-hero:not(.about-editorial-hero) h1{font-size:clamp(30px,7vw,42px)}}
+@media(prefers-reduced-motion:no-preference){.inner-hero.phase3-hero:not(.about-editorial-hero)>.container{animation:premium-copy-in .75s ease both}}
