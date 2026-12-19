@@ -57,3 +57,34 @@ body:not(.dashboard-body) .nav-links{gap:clamp(10px,1.4vw,24px)}
 @media(max-width:1100px){body:not(.dashboard-body) .nav{position:relative}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:20px;box-shadow:0 12px 25px #0002;flex-direction:column;align-items:stretch}.nav-links.expanded{display:flex}}
 @media(max-width:780px){body:not(.dashboard-body) .hero-content{display:grid;grid-template-columns:1fr;gap:0}.redesign-hero-photo{width:100%}body:not(.dashboard-body) .redesign-hero-photo img{height:260px;border-radius:110px 110px 12px 12px}.programme-showcase-grid{grid-template-columns:1fr;gap:24px}.home-support .container{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.programme-showcase-card img,.campus-card img{transition:none}}
+
+/* Phase 3: internal page system */
+body:not(.dashboard-body) .inner-hero.phase3-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#fffaf1,#f4e3cf 75%,#ead0b4)!important;color:var(--deep);padding:42px 0 54px}
+.phase3-hero:after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 95% 0%,#d8a16b25,transparent 55%);pointer-events:none}
+body:not(.dashboard-body) .phase3-hero h1{color:var(--deep);font-size:clamp(36px,4.5vw,60px);margin:12px 0 16px}
+body:not(.dashboard-body) .phase3-hero h1 em{color:var(--maroon)}
+body:not(.dashboard-body) .phase3-hero p{color:#69534a;line-height:1.8;font-size:15px}
+.phase3-hero .eyebrow.light{color:#95613d;margin-bottom:12px}
+.page-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:12px;color:#76594c;margin-bottom:25px;grid-column:1/-1}
+.page-crumb a{color:var(--maroon);text-decoration:underline;text-underline-offset:3px}
+body:not(.dashboard-body) .photo-inner-hero.phase3-hero>.container{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:12px 48px;align-items:center}
+.phase3-hero .inner-hero-copy{padding:0;min-width:0}
+.phase3-hero .inner-hero-copy .btn{margin-top:12px}
+body:not(.dashboard-body) .phase3-hero .institution-photo{margin:0;border:0;padding:0;background:none;box-shadow:none;border-radius:14px;overflow:hidden}
+body:not(.dashboard-body) .phase3-hero .section-photo{display:block;width:100%;height:290px;object-fit:cover;border-radius:14px}
+body:not(.dashboard-body) .form-card{border-radius:14px;padding:clamp(20px,3vw,38px);box-shadow:0 12px 40px #4528200a;border-color:#e4d8c9}
+body:not(.dashboard-body) .form-card input,body:not(.dashboard-body) .form-card select,body:not(.dashboard-body) .form-card textarea{border-radius:7px;background:#fffdf9;min-height:44px}
+body:not(.dashboard-body) .form-card input:focus,body:not(.dashboard-body) .form-card select:focus,body:not(.dashboard-body) .form-card textarea:focus{outline:2px solid #a36b4e55;outline-offset:1px}
+body:not(.dashboard-body) .form-grid{gap:clamp(24px,7vw,100px);align-items:start}
+body:not(.dashboard-body) .info-card{border-radius:14px;overflow:hidden}
+body:not(.dashboard-body) .management-section{background:var(--paper)}
+body:not(.dashboard-body) .management-grid-pair{max-width:760px}
+body:not(.dashboard-body) .management-card{border-radius:12px;box-shadow:0 8px 24px #45282008}
+body:not(.dashboard-body) .management-card .management-portrait{aspect-ratio:1/1}
+body:not(.dashboard-body) .management-card .management-portrait img{object-fit:cover}
+body:not(.dashboard-body) .project-detail-cover{border-radius:14px;width:100%;max-height:520px;object-fit:cover;margin-top:24px}
+body:not(.dashboard-body) .project-gallery figure{margin:0;overflow:hidden;border-radius:10px}
+body:not(.dashboard-body) .contact-lines>div{padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;margin-bottom:12px}
+body:not(.dashboard-body) .notice{border-radius:12px}
+#application{scroll-margin-top:100px}
+@media(max-width:780px){body:not(.dashboard-body) .inner-hero.phase3-hero{padding:28px 0 38px}body:not(.dashboard-body) .photo-inner-hero.phase3-hero>.container{grid-template-columns:1fr;gap:16px}body:not(.dashboard-body) .phase3-hero .section-photo{height:220px}.page-crumb{margin-bottom:4px}body:not(.dashboard-body) .form-grid{grid-template-columns:1fr}}

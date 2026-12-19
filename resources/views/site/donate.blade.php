@@ -1,10 +1,10 @@
 @extends('layouts.site')
 @section('title',__('site.ui_14'))
 @section('content')
-<section class="inner-hero"><div class="container"><div class="eyebrow light">{{ __('site.ui_159') }}</div><h1>{{ __('site.ui_160') }} <em>{{ __('site.ui_161') }}</em></h1><p>{{ __('site.ui_162') }}</p></div></section>
+<section class="inner-hero phase3-hero"><div class="container"><nav class="page-crumb" aria-label="Breadcrumb"><a href="{{ route('home') }}">{{ __('site.ui_0') }}</a><span aria-hidden="true">/</span><span aria-current="page">@yield('title')</span></nav><div class="eyebrow light">{{ __('site.ui_159') }}</div><h1>{{ __('site.ui_160') }} <em>{{ __('site.ui_161') }}</em></h1><p>{{ __('site.ui_162') }}</p></div></section>
 <section class="section"><div class="container form-grid">
  <div><div class="eyebrow">{{ __('site.ui_163') }}</div><h2>{{ __('site.ui_164') }} <em>{{ __('site.ui_165') }}</em></h2><p>{{ __('site.ui_166') }}</p><p>{{ __('site.ui_167') }}</p><a class="text-link" href="{{ route('contact') }}">{{ __('site.ui_168') }}</a></div>
- <div class="form-card">
+ <div class="form-card donation-panel">
  @if($recent)
   <h3>Your latest test donation</h3><p>{{ $recent->number() }} · ₹{{ $recent->amount() }} · {{ ucfirst($recent->status) }}</p>
   @if($recent->status==='paid')

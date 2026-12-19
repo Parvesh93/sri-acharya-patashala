@@ -18,8 +18,8 @@
   ]],
  ];
 @endphp
-<section class="inner-hero management-hero">
- <div class="container">
+<section class="inner-hero management-hero phase3-hero">
+ <div class="container"><nav class="page-crumb" aria-label="Breadcrumb"><a href="{{ route('home') }}">{{ __('site.ui_0') }}</a><span aria-hidden="true">/</span><span aria-current="page">@yield('title')</span></nav>
   <div class="eyebrow light">{{ __('site.management') }}</div>
   <h1>{{ __('site.management_heading') }}</h1>
   <p>{{ __('site.management_intro') }}</p>
