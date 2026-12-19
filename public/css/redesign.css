@@ -220,3 +220,6 @@ body:not(.dashboard-body) .hero.premium-hero{display:block;width:100%;height:aut
 
 /* Hero navigation: arrows only; retain slideshow state hooks */
 .premium-hero .premium-slide-dots,.premium-hero [data-slide-count],.premium-hero [data-slide-pause]{display:none!important}.premium-hero .premium-slider-controls{justify-content:flex-end}.premium-hero .premium-slider-buttons{margin-inline-start:auto}
+
+/* Left-align hero navigation on desktop and mobile */
+.premium-hero .premium-slider-controls{justify-content:flex-start}.premium-hero .premium-slider-buttons{margin-inline-start:0;margin-inline-end:auto}
