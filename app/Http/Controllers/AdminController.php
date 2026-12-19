@@ -17,7 +17,7 @@ class AdminController extends Controller
         $data['is_active']=true;
         $data['sort_order']=$data['sort_order']??0;
         Course::create($data);
-        return back()->with('success','Course added.');
+        return redirect()->route('admin.courses')->with('success','Course added.');
     }
     public function deleteCourse(Course $course) {
         foreach ($course->materials as $material) Storage::disk('local')->delete($material->file_path);
@@ -28,7 +28,7 @@ class AdminController extends Controller
         $data=$request->validate(['course_id'=>'required|exists:courses,id','title'=>'required|string|max:180','description'=>'nullable|string|max:2000','file'=>'required|file|mimes:pdf,doc,docx,ppt,pptx,txt,zip|max:20480']);
         $file=$request->file('file'); $path=$file->store('course-materials','local');
         CourseMaterial::create(['course_id'=>$data['course_id'],'title'=>$data['title'],'description'=>$data['description']??null,'file_path'=>$path,'original_filename'=>$file->getClientOriginalName()]);
-        return back()->with('success','Material uploaded.');
+        return redirect()->route('admin.materials')->with('success','Material uploaded.');
     }
     public function deleteMaterial(CourseMaterial $material) { Storage::disk('local')->delete($material->file_path); $material->delete(); return back()->with('success','Material removed.'); }
     public function enquiries() { return view('admin.enquiries',['items'=>ContactEnquiry::latest()->paginate(20),'kind'=>'Contact enquiries']); }

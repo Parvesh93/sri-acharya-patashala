@@ -23,7 +23,7 @@
             @else
                 <p class="sidebar-label">Learning</p>
                 <a href="{{ route('student.index') }}" class="{{ request()->routeIs('student.index') ? 'portal-active' : '' }}">Overview</a>
-                <a href="{{ route('student.library') }}" class="{{ request()->routeIs('student.library','student.download') ? 'portal-active' : '' }}">Study Library</a>
+                <a href="{{ route('student.library') }}" class="{{ request()->routeIs('student.library','student.download','student.material') ? 'portal-active' : '' }}">Study Library</a>
                 <p class="sidebar-label">My records</p><a href="{{ route('student.certificates') }}" class="{{ request()->routeIs('student.certificates*') ? 'portal-active' : '' }}">My Certificates</a>
                 <a href="{{ route('student.profile') }}" class="{{ request()->routeIs('student.profile*') ? 'portal-active' : '' }}">My Profile</a>
                 <a href="{{ route('student.fees') }}" class="{{ request()->routeIs('student.fees*') ? 'portal-active' : '' }}">My Fees</a>

@@ -10,6 +10,7 @@ class SiteController extends Controller
 {
     public function home() { return view('site.home', ['programmes' => \App\Models\Programme::orderBy('duration_years')->get(), 'courses' => Course::where('is_active',true)->orderBy('sort_order')->take(6)->get(), 'projects' => \App\Models\Project::published()->where('featured',true)->with('cover')->orderByDesc('published_at')->take(3)->get()]); }
     private function albums() {
+        if (!is_dir(public_path('images/Gallery'))) return collect();
         return collect(\Illuminate\Support\Facades\File::directories(public_path('images/Gallery')))->mapWithKeys(function($directory) {
             $name=basename($directory);
             return [\Illuminate\Support\Str::slug($name)=>['title'=>$name,'images'=>collect(\Illuminate\Support\Facades\File::files($directory))->filter(fn($file)=>in_array(strtolower($file->getExtension()),['jpg','jpeg','png','webp']))->map(fn($file)=>'images/Gallery/'.rawurlencode($name).'/'.rawurlencode($file->getFilename()))->values()]];
