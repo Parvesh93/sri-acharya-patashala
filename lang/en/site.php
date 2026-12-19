@@ -242,4 +242,6 @@ return [
     'campus_skills_desc' => 'Learning responsibility through everyday activities.',
     'campus_learning' => 'Learning together',
     'campus_learning_desc' => 'Growing through shared study and experience.',
+    'support_headline' => 'Help preserve a timeless tradition.',
+    'support_cta' => 'Support the Patashala',
 ];
