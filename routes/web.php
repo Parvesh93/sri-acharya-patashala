@@ -16,6 +16,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/language', [\App\Http\Controllers\LocaleController::class,'update'])->name('locale.update');
 Route::get('/', [SiteController::class,'home'])->name('home');
+Route::get('/gallery', [SiteController::class,'gallery'])->name('gallery');
+Route::get('/gallery/{album}', [SiteController::class,'album'])->name('gallery.album');
+Route::get('/programmes/{programme}', [SiteController::class,'programme'])->name('programme');
 Route::get('/about', [SiteController::class,'about'])->name('about');
 Route::view('/management','site.management')->name('management');
 Route::get('/education', [SiteController::class,'education'])->name('education');
@@ -88,7 +91,8 @@ Route::middleware(['auth','role:student'])->prefix('student')->name('student.')-
     Route::get('/', [StudentController::class,'index'])->name('index');
     Route::get('/certificates', [CertificateController::class,'student'])->name('certificates');
     Route::get('/certificates/{certificate}/print', [CertificateController::class,'print'])->name('certificates.print');
-    Route::get('/library', [StudentController::class,'library'])->name('library');
+    Route::get('/library/{material}', [StudentController::class,'material'])->name('material');
+Route::get('/library', [StudentController::class,'library'])->name('library');
     Route::get('/profile', [StudentController::class,'profile'])->name('profile');
     Route::put('/profile', [StudentController::class,'updateProfile'])->name('profile.update');
     Route::put('/password', [StudentController::class,'password'])->middleware('throttle:5,1')->name('password.update');

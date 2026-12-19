@@ -17,7 +17,7 @@
  @forelse($materials as $material)
   <article class="panel library-card"><div class="resource-icon" aria-hidden="true">▤</div>
    <div class="eyebrow">{{ strtoupper(pathinfo($material->original_filename,PATHINFO_EXTENSION)) }} · {{ $material->course?->title }}</div>
-   <h3>{{ $material->title }}</h3>
+   <h3><a href="{{ route('student.material',$material) }}">{{ $material->title }} ↗</a></h3>
    <p>{{ $material->description ?: 'Study resource shared by your institution.' }}</p>
    <small class="muted">Added {{ $material->created_at->format('d M Y') }}</small>
    <a class="btn btn-outline" href="{{ route('student.download',$material) }}">Download resource ↗</a>

@@ -52,6 +52,12 @@ class StudentController extends Controller {
         $request->session()->regenerate();
         return back()->with('success','Password changed successfully.');
     }
+    public function material(Request $request, CourseMaterial $material) {
+        $subjects=$this->subjects($request);
+        abort_unless($subjects && $subjects->where('courses.id',$material->course_id)->exists(),404);
+        $material->load('course');
+        return response()->view('student.material',compact('material'))->header('Cache-Control','private, no-store');
+    }
     public function download(Request $request, CourseMaterial $material) {
         $subjects=$this->subjects($request);
         abort_unless($subjects && $subjects->where('courses.id',$material->course_id)->exists(),404);
