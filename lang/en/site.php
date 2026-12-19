@@ -220,4 +220,13 @@ return [
     'sanathanam_intro' => 'Sanatana Dharma encompasses diverse traditions of spiritual practice, ethical living and sacred learning. The Patashala draws on this heritage in its educational mission.',
     'sri_vaishnavam_intro' => 'Sri Vaishnavam is a devotional tradition centred on Sriman Narayana and Sri, with a rich heritage of scripture, devotion and service.',
     'satsangam_intro' => 'Satsangam refers to gathering in the company of others for spiritual reflection, learning and devotion.',
+    'marquee_label' => 'Our educational values',
+    'marquee_vedic' => 'Vedic Learning',
+    'marquee_gurukula' => 'Gurukula Tradition',
+    'marquee_modern' => 'Modern Education',
+    'marquee_culture' => 'Cultural Heritage',
+    'marquee_service' => 'Selfless Service',
+    'marquee_values' => 'Values for Life',
+    'marquee_pause' => 'Pause scrolling',
+    'marquee_play' => 'Resume scrolling',
 ];
