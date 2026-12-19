@@ -37,6 +37,6 @@ class SiteController extends Controller
     public function submitAdmission(Request $request) {
         $data=$request->validate(['requested_programme_id'=>'required|exists:programmes,id','student_name'=>'required|string|max:120','guardian_name'=>'required|string|max:120','age'=>'required|integer|min:1|max:30','phone'=>'required|string|max:30','email'=>'nullable|email|max:255','location'=>'required|string|max:255','message'=>'nullable|string|max:2000']);
         AdmissionEnquiry::create($data);
-        return back()->with('success','Thank you. Your admission application has been submitted for review.');
+        return redirect()->route('admissions.confirmation')->with('admission_submitted',true);
     }
 }

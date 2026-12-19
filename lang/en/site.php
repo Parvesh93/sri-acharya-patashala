@@ -207,4 +207,8 @@ return [
     'management_bank' => 'Retired Bank Manager',
     'management_business' => 'Business Person',
     'management_meet' => 'Meet our management',
+    'mission_vision' => 'Mission & Vision',
+    'history' => 'Our History',
+    'admission_confirmation' => 'Application submitted',
+    'admission_received' => 'Your application has been received for review. This does not confirm admission. The institution will contact you about the next steps.',
 ];

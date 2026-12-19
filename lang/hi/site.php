@@ -207,4 +207,8 @@ return [
     'management_bank' => 'सेवानिवृत्त बैंक प्रबंधक',
     'management_business' => 'व्यवसायी',
     'management_meet' => 'हमारे प्रबंधन से मिलें',
+    'mission_vision' => 'ध्येय और दृष्टि',
+    'history' => 'हमारा इतिहास',
+    'admission_confirmation' => 'आवेदन जमा हुआ',
+    'admission_received' => 'आपका आवेदन समीक्षा के लिए प्राप्त हुआ है। यह प्रवेश की पुष्टि नहीं है। अगले चरणों के लिए संस्था आपसे संपर्क करेगी।',
 ];
