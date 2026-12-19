@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>@yield('title') | Sri Acharya Patashala</title>
     <link rel="stylesheet" href="{{ asset('css/patashala.css').'?v=projects1' }}">
-<link rel="stylesheet" href="{{ asset('css/redesign.css').'?v=premium2' }}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet"></head>
+<link rel="stylesheet" href="{{ asset('css/redesign.css').'?v=emblem1' }}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet"><link rel="icon" type="image/png" href="{{ asset('images/Sri%20Acharya%20Patashala%20Emblem.png') }}"></head>
 <body class="dashboard-body {{ auth()->user()->role === 'student' ? 'student-workspace' : 'admin-workspace' }}">
     <div class="dashboard-shell">
         <aside class="sidebar" id="portal-navigation">
             <a class="brand" href="{{ route('home') }}">
-                <span class="brand-symbol">श्री</span>
+                <img class="brand-emblem" src="{{ asset('images/Sri%20Acharya%20Patashala%20Emblem.png') }}" alt="" width="60" height="60">
                 <span><strong>SRI ACHARYA</strong><small>{{ auth()->user()->role === 'student' ? 'STUDENT PORTAL' : 'ADMIN PORTAL' }}</small></span>
             </a>
             @if(auth()->user()->role === 'admin')
