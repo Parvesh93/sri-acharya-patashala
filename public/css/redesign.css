@@ -224,3 +224,6 @@ body:not(.dashboard-body) .hero.premium-hero{display:block;width:100%;height:aut
 /* Left-align hero navigation on desktop and mobile */
 .premium-hero .premium-slider-controls{justify-content:flex-start}.premium-hero .premium-slider-buttons{margin-inline-start:0;margin-inline-end:auto}
 
+
+/* Slightly shorter desktop hero; preserve mobile layout and arrow placement */
+@media(min-width:781px){.premium-hero .premium-slide{min-height:clamp(510px,39vw,680px)}.premium-hero .premium-slide-content{padding-top:48px;padding-bottom:100px}}
